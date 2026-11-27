@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPINECHECK.ID — Cegah Low Back Pain | UPNVJ</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              200: '#99f6e4',
+              400: '#2dd4bf',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a',
+            },
+            upn: {
+              navy: '#0b223f',
+              gold: '#facc15',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .lift-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .lift-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px -10px rgba(11, 34, 63, 0.16);
+    }
+
+    input[type="range"].angle-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ef4444 0%, #10b981 50%, #f59e0b 100%);
+      outline: none;
+    }
+    input[type="range"].angle-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 4px solid #0b223f;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].angle-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    /* Poros pinggul orang duduk menghadap ke kiri (ke arah layar laptop) */
+    #torsoPivot {
+      transform-origin: 162px 142px;
+      transition: transform 0.25s ease-out;
+    }
+    #headPivot {
+      transform-origin: 162px 80px;
+      transition: transform 0.25s ease-out;
+    }
+    #armPivot {
+      transform-origin: 162px 94px;
+      transition: transform 0.25s ease-out;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-slate-50 via-white to-brand-50/30 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ========================================================= -->
+  <!-- HEADER PUTIH BERSIH: SPINECHECK.ID KIRI + 4 LOGO KANAN     -->
+  <!-- ========================================================= -->
+  <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-col md:flex-row items-center justify-between gap-3">
+      <!-- Kiri: Hanya tulisan SPINECHECK.ID -->
+      <div class="flex items-center gap-2.5 select-none">
+        <div class="w-9 h-9 rounded-xl bg-upn-navy text-white flex items-center justify-center font-display font-extrabold text-base shadow-sm">
+          <i class="fa-solid fa-spine text-brand-400"></i>
+        </div>
+        <span class="font-display font-extrabold text-xl tracking-tight text-upn-navy">
+          SPINECHECK<span class="text-brand-600">.ID</span>
+        </span>
+      </div>
+
+      <!-- Kanan: 4 Logo Asli dengan Latar Belakang Putih -->
+      <div class="bg-white flex items-center justify-center gap-2">
+        <img
+          id="bannerLogoImg"
+          src="WhatsApp Image 2026-11-26 at 16.33.33.jpeg"
+          alt="Tut Wuri Handayani - UPN Veteran Jakarta - BLU - Diktisaintek Berdampak"
+          class="h-10 sm:h-12 w-auto object-contain bg-white"
+          onerror="handleLogoError()"
+        />
+        <label id="logoPickBtn" class="hidden text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 px-3 py-1.5 rounded-lg cursor-pointer">
+          <i class="fa-solid fa-image mr-1"></i> Pilih File 4 Logo Asli
+          <input type="file" accept="image/*" hidden onchange="uploadBannerLogo(this)" />
+        </label>
+      </div>
+    </div>
+
+    <!-- Bar Navigasi Tab -->
+    <div class="bg-slate-50/90 border-t border-slate-200/80">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-1.5 overflow-x-auto">
+        <button onclick="switchTab('home', this)" class="nav-tab active px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-upn-navy text-white shadow-sm transition-all whitespace-nowrap">
+          <i class="fa-solid fa-house mr-1.5 text-xs"></i>Home
+        </button>
+        <button onclick="switchTab('penkes', this)" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-200/70 hover:text-slate-900 transition-all whitespace-nowrap">
+          <i class="fa-solid fa-book-medical mr-1.5 text-xs"></i>Pendidikan Kesehatan
+        </button>
+        <button onclick="switchTab('kuis', this)" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-200/70 hover:text-slate-900 transition-all whitespace-nowrap">
+          <i class="fa-solid fa-clipboard-check mr-1.5 text-xs"></i>Kuis &amp; Cek Risiko
+        </button>
+        <button onclick="switchTab('evaluasi', this)" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-200/70 hover:text-slate-900 transition-all whitespace-nowrap">
+          <i class="fa-solid fa-circle-question mr-1.5 text-xs"></i>Tanya &amp; Evaluasi
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- MAIN CONTENT                                              -->
+  <!-- ========================================================= -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ======================================================= -->
+    <!-- TAB 1: HOME                                             -->
+    <!-- ======================================================= -->
+    <section id="tab-home" class="tab-panel space-y-6">
+      <!-- Hero Banner Memanjang ke Samping, Kontras Tinggi, Tanpa Bubble Melengkung -->
+      <div class="bg-gradient-to-r from-upn-navy via-slate-900 to-brand-800 text-white rounded-2xl p-6 sm:p-8 shadow-lg border border-slate-800">
+        <div class="flex flex-col gap-3">
+          <div class="inline-flex items-center gap-2 self-start bg-upn-gold/20 border border-upn-gold/40 text-upn-gold px-3 py-1 rounded-md text-xs font-bold uppercase tracking-wider">
+            <i class="fa-solid fa-shield-heart"></i>
+            <span>Edukasi Ergonomi Mahasiswa</span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-xl sm:text-2xl lg:text-[27px] leading-snug tracking-tight text-white">
+            Cegah Nyeri Punggung Bawah (<span class="text-upn-gold">Low Back Pain</span>) Akibat Duduk Lama
+          </h1>
+
+          <p class="text-sm sm:text-[15px] text-slate-200 leading-relaxed">
+            Panduan postur aman saat nugas, kuliah, dan kerja di depan layar. Duduk lama tanpa jeda memberi beban statis pada punggung bawah—yuk kenali risikonya dan biasakan gerak rutin.
+          </p>
+
+          <div class="pt-2 flex flex-wrap items-center gap-2.5">
+            <button onclick="switchTabByName('penkes')" class="bg-upn-gold hover:bg-amber-300 text-slate-950 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-lg shadow transition-all active:scale-95">
+              <i class="fa-solid fa-book-open mr-1.5"></i>Mulai Belajar Ergonomi
+            </button>
+            <button onclick="switchTabByName('kuis')" class="bg-white/15 hover:bg-white/25 text-white border border-white/25 font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-lg transition-all active:scale-95">
+              <i class="fa-solid fa-stethoscope mr-1.5"></i>Cek Risiko &amp; Kuis
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Pilar Utama -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="lift-card bg-white border border-slate-200/90 rounded-2xl p-5 shadow-sm hover:border-brand-400">
+          <div class="w-10 h-10 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center text-lg mb-3">
+            <i class="fa-solid fa-person-walking"></i>
+          </div>
+          <div class="font-display font-extrabold text-xl text-upn-navy">Tiap 30–45 Menit</div>
+          <div class="font-bold text-sm text-slate-800 mt-0.5">Jeda Peregangan Singkat</div>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            Artinya lakukan peregangan atau bangun sebentar <strong>setiap 30–45 menit sekali</strong>—bukan peregangan selama 30 menit.
+          </p>
+        </div>
+
+        <div class="lift-card bg-white border border-slate-200/90 rounded-2xl p-5 shadow-sm hover:border-amber-400">
+          <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg mb-3">
+            <i class="fa-solid fa-chair"></i>
+          </div>
+          <div class="font-display font-extrabold text-xl text-upn-navy">Sudut 90°</div>
+          <div class="font-bold text-sm text-slate-800 mt-0.5">Posisi Duduk Nyaman</div>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            Lutut dan siku sekitar 90°, kaki menapak di lantai, dan punggung bawah tertopang.
+          </p>
+        </div>
+
+        <div class="lift-card bg-white border border-slate-200/90 rounded-2xl p-5 shadow-sm hover:border-emerald-400">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg mb-3">
+            <i class="fa-solid fa-chart-simple"></i>
+          </div>
+          <div class="font-display font-extrabold text-xl text-upn-navy">Skor Instan</div>
+          <div class="font-bold text-sm text-slate-800 mt-0.5">Skrining &amp; Kuis Seru</div>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            Cek risiko kebiasaan dudukmu dan uji pemahaman lewat kuis singkat di menu Kuis &amp; Cek Risiko.
+          </p>
+        </div>
+      </div>
+
+      <!-- Widget Timer Jeda Peregangan 30 Detik -->
+      <div class="lift-card bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-full">
+            <i class="fa-solid fa-stopwatch"></i> Pengingat Peregangan
+          </div>
+          <h2 class="font-display font-bold text-lg text-slate-900">Timer Peregangan 30 Detik</h2>
+          <p class="text-xs sm:text-sm text-slate-600">
+            Sesi selesai: <span id="homeStreakBadge" class="font-bold text-brand-700">0 kali</span>
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3 flex-wrap">
+          <div id="homeTimerDisplay" class="font-display font-extrabold text-2xl sm:text-3xl text-upn-navy tabular-nums bg-slate-100 px-4 py-2 rounded-xl border border-slate-200">
+            00:30
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="startHomeTimer()" class="bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg transition-all active:scale-95">
+              <i class="fa-solid fa-play mr-1"></i>Mulai
+            </button>
+            <button onclick="pauseHomeTimer()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg transition-all">
+              Jeda
+            </button>
+            <button onclick="resetHomeTimer()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg transition-all" title="Reset 30 detik">
+              <i class="fa-solid fa-rotate-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- TAB 2: PENDIDIKAN KESEHATAN                             -->
+    <!-- ======================================================= -->
+    <section id="tab-penkes" class="tab-panel hidden space-y-6">
+      <!-- Header Modul -->
+      <div class="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-sm">
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-700 bg-brand-50 px-2.5 py-1 rounded-full mb-2">
+          <i class="fa-solid fa-graduation-cap"></i> Modul Edukasi Keperawatan
+        </span>
+        <h2 class="font-display font-extrabold text-2xl text-slate-900">Memahami Low Back Pain &amp; Ergonomi Duduk</h2>
+        <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+          Pelajari bagaimana postur duduk memengaruhi tekanan pada punggung bawah (<em>lumbar</em>) dan cara menguranginya lewat kebiasaan sederhana.
+        </p>
+      </div>
+
+      <!-- Bagian 1: Apa itu LBP + Bandingkan Postur Duduk -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-brand-100 text-brand-800 font-extrabold text-sm flex items-center justify-center">1</span>
+            <h3 class="font-display font-bold text-lg text-slate-900">Apa itu Low Back Pain (LBP)?</h3>
+          </div>
+
+          <p class="text-sm text-slate-700 leading-relaxed">
+            <strong>Low Back Pain (LBP)</strong> adalah rasa nyeri, pegal, atau kaku di area punggung bawah (antara tulang rusuk terbawah hingga lipatan bokong).
+          </p>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5">
+            <div class="font-bold text-sm text-slate-900 flex items-center gap-1.5">
+              <i class="fa-solid fa-circle-info text-brand-700"></i> Mengapa Duduk Lama Memicu LBP?
+            </div>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <li class="flex items-start gap-2">
+                <i class="fa-solid fa-check text-brand-600 mt-1 text-xs"></i>
+                <span><strong>Beban Statis Tinggi:</strong> Duduk tanpa sandaran atau membungkuk menaikkan tekanan bantalan lumbar hingga <strong>140%–185%</strong> dibanding berdiri tegak.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i class="fa-solid fa-check text-brand-600 mt-1 text-xs"></i>
+                <span><strong>Aliran Darah Menurun:</strong> Otot punggung yang tegang terus-menerus tanpa jeda membuat sirkulasi kurang lancar sehingga mudah pegal dan kaku.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i class="fa-solid fa-check text-brand-600 mt-1 text-xs"></i>
+                <span><strong>Otot Pinggul Kencang:</strong> Duduk lama membuat otot depan pinggul (<em>hip flexor</em>) memendek dan menarik panggul saat berdiri.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <h3 class="font-display font-bold text-lg text-slate-900">Bandingkan Postur Duduk</h3>
+              <div class="inline-flex rounded-lg bg-slate-100 p-0.5 text-xs font-bold">
+                <button id="btnCompareGood" onclick="toggleComparePosture('good')" class="px-2.5 py-1 rounded-md bg-upn-navy text-white">Benar (90°)</button>
+                <button id="btnCompareBad" onclick="toggleComparePosture('bad')" class="px-2.5 py-1 rounded-md text-slate-600">Membungkuk</button>
+              </div>
+            </div>
+
+            <div id="compareCardBox" class="rounded-xl border border-emerald-200 bg-emerald-50/80 p-4 space-y-2.5">
+              <div id="compareBadge" class="inline-flex items-center gap-1.5 text-xs font-extrabold bg-emerald-600 text-white px-2.5 py-1 rounded-md">
+                <i class="fa-solid fa-shield-check"></i> Tekanan Lumbar Minimal
+              </div>
+              <p id="compareDesc" class="text-xs sm:text-sm text-emerald-950 leading-relaxed font-medium">
+                Punggung menempel sandaran, bahu rileks, layar sejajar pandangan mata, lutut &amp; siku ~90°, telapak kaki menapak.
+              </p>
+              <ul id="comparePoints" class="space-y-1.5 text-xs sm:text-sm text-emerald-950 pt-1">
+                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-700"></i><span>Leher netral, tidak menunduk</span></li>
+                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-700"></i><span>Punggung bawah tertopang sandaran/bantal</span></li>
+                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-700"></i><span>Pergelangan tangan lurus saat mengetik</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-950 flex items-start gap-2">
+            <i class="fa-solid fa-lightbulb text-amber-600 mt-0.5"></i>
+            <span><strong>Tips:</strong> Ganjal laptop dengan buku atau <em>stand</em> agar layar sejajar mata.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Simulator Orang Duduk: Layar Laptop Menghadap ke Orang -->
+      <div class="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-sm">
+        <span class="inline-block text-xs font-bold uppercase tracking-wider text-brand-700 bg-brand-50 px-2.5 py-1 rounded-md mb-2">
+          Simulator Interaktif
+        </span>
+        <h3 class="font-display font-bold text-lg sm:text-xl text-slate-900">Simulator Postur Duduk &amp; Beban Lumbar</h3>
+        <p class="text-sm text-slate-600 mt-0.5">
+          Geser sudut duduk untuk melihat perubahan postur menghadap layar laptop serta perkiraan beban lumbar.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center mt-4">
+          <div class="md:col-span-5 bg-gradient-to-br from-slate-100 to-brand-50/50 border border-slate-200 rounded-2xl p-4 flex items-center justify-center">
+            <svg viewBox="0 0 280 220" class="w-full max-w-[280px] h-auto" role="img" aria-label="Orang duduk menghadap ke layar laptop">
+              <!-- Lantai -->
+              <line x1="16" y1="196" x2="264" y2="196" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" />
+
+              <!-- Meja di sisi kiri -->
+              <rect x="20" y="128" width="76" height="8" rx="3" fill="#475569" />
+              <rect x="28" y="136" width="6" height="60" fill="#64748b" />
+              <rect x="82" y="136" width="6" height="60" fill="#64748b" />
+
+              <!-- Laptop: bagian belakang di kiri (x=54), layar miring ke atas-kanan menghadap ke orang di kanan -->
+              <rect x="52" y="123" width="32" height="5" rx="2" fill="#0f172a" />
+              <!-- Bingkai & permukaan layar menghadap ke kanan -->
+              <line x1="54" y1="123" x2="44" y2="92" stroke="#0284c7" stroke-width="4.5" stroke-linecap="round" />
+              <!-- Garis cahaya/tampilan layar mengarah ke wajah (kanan) -->
+              <line x1="47" y1="96" x2="62" y2="100" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="3 2" />
+
+              <!-- Kursi di sisi kanan -->
+              <rect x="138" y="142" width="52" height="8" rx="3" fill="#1e293b" />
+              <rect x="184" y="74" width="7" height="74" rx="3" fill="#1e293b" />
+              <line x1="150" y1="150" x2="150" y2="196" stroke="#475569" stroke-width="4" />
+              <line x1="178" y1="150" x2="178" y2="196" stroke="#475569" stroke-width="4" />
+
+              <!-- Paha & kaki menapak ke lantai -->
+              <polyline points="162,140 114,142 112,193 96,193" fill="none" stroke="#1d4ed8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+              <rect x="94" y="189" width="22" height="7" rx="3" fill="#0f172a" />
+
+              <!-- Badan atas, lengan & kepala (poros pinggul di 162, 142) -->
+              <g id="torsoPivot">
+                <line x1="162" y1="142" x2="162" y2="80" stroke="#0f766e" stroke-width="13" stroke-linecap="round" />
+                <circle cx="167" cy="126" r="4.5" fill="#facc15" />
+
+                <!-- Lengan ke keyboard laptop -->
+                <g id="armPivot">
+                  <polyline points="162,94 128,118 76,122" fill="none" stroke="#f59e0b" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="74" cy="122" r="4.5" fill="#fbbf24" />
+                </g>
+
+                <!-- Kepala + rambut rapi -->
+                <g id="headPivot">
+                  <path d="M 146 60 C 146 42, 177 42, 177 60 C 177 54, 170 50, 161 50 C 153 50, 147 54, 146 60 Z" fill="#3f2313" />
+                  <circle cx="162" cy="60" r="14.5" fill="#fcd34d" stroke="#92400e" stroke-width="2" />
+                  <path d="M 148 57 Q 162 43 176 57" fill="none" stroke="#3f2313" stroke-width="5.5" stroke-linecap="round" />
+                  <!-- Mata menghadap ke kiri ke arah layar -->
+                  <circle cx="155" cy="59" r="2" fill="#0f172a" />
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <div class="md:col-span-7 space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <label for="postureSlider" class="font-bold text-sm text-slate-800">
+                Sudut Duduk: <span id="angleLabel" class="text-brand-700">90° (Tegak Ergonomis)</span>
+              </label>
+              <span id="loadKgBadge" class="text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-full">
+                Beban ± 140 kg
+              </span>
+            </div>
+
+            <input id="postureSlider" type="range" min="65" max="115" value="90" oninput="updatePostureSim(this.value)" class="angle-slider w-full" />
+
+            <div class="flex justify-between text-xs text-slate-500 font-medium">
+              <span>65° (Membungkuk)</span>
+              <span>90° (Ideal)</span>
+              <span>115° (Rebah)</span>
+            </div>
+
+            <div id="postureCallout" class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 text-sm font-medium leading-relaxed">
+              Posisi seimbang: punggung bawah tertopang sandaran, bahu rileks, dan layar menghadap ke arah pandangan.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panduan Gerak Cepat (Tanpa Timer) -->
+      <div class="bg-slate-950 text-white rounded-2xl p-5 sm:p-7 shadow-lg border border-slate-800 space-y-5">
+        <div class="space-y-1.5">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-300 bg-amber-400/15 border border-amber-400/30 px-2.5 py-0.5 rounded-full">
+            <i class="fa-solid fa-bolt"></i> Setiap 30–45 Menit Sekali
+          </span>
+          <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white">
+            Panduan Gerak Cepat
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-300 max-w-2xl">
+            Gerakan ringan singkat di sela nugas atau kuliah untuk mengurangi kaku pada punggung bawah dan bahu.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="lift-card bg-slate-900/90 border border-slate-800 hover:border-brand-500/60 rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="text-brand-400">01</span>
+              <span class="text-amber-300">Gerak Singkat</span>
+            </div>
+            <div class="font-display font-bold text-sm text-white">Seated Cat-Cow</div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Duduk di tepi kursi, tarik napas sambil membusungkan dada lalu hembuskan sambil melengkungkan punggung perlahan.
+            </p>
+          </div>
+
+          <div class="lift-card bg-slate-900/90 border border-slate-800 hover:border-brand-500/60 rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="text-brand-400">02</span>
+              <span class="text-amber-300">Kanan &amp; Kiri</span>
+            </div>
+            <div class="font-display font-bold text-sm text-white">Seated Spinal Twist</div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Duduk tegak, putar tubuh bagian atas perlahan ke kanan sambil memegang sandaran kursi, lalu ulangi ke kiri.
+            </p>
+          </div>
+
+          <div class="lift-card bg-slate-900/90 border border-slate-800 hover:border-brand-500/60 rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="text-brand-400">03</span>
+              <span class="text-amber-300">Berdiri</span>
+            </div>
+            <div class="font-display font-bold text-sm text-white">Standing Back Extension</div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Letakkan telapak tangan di pinggang belakang, lalu dorong panggul perlahan ke depan sambil menengadah ringan.
+            </p>
+          </div>
+
+          <div class="lift-card bg-slate-900/90 border border-slate-800 hover:border-brand-500/60 rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="text-brand-400">04</span>
+              <span class="text-amber-300">Bahu &amp; Dada</span>
+            </div>
+            <div class="font-display font-bold text-sm text-white">Shoulder &amp; Chest Opener</div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Kaitkan jari di belakang punggung, tarik bahu ke belakang dan bawah untuk membuka dada setelah mengetik.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Video Edukasi & Peregangan (Thumbnail + Buka di YouTube Langsung, Tanpa Error Box) -->
+      <div class="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-brand-700 bg-brand-50 px-2.5 py-1 rounded-md mb-1.5">
+            Video Edukasi &amp; Peregangan
+          </span>
+          <h3 class="font-display font-bold text-lg sm:text-xl text-slate-900">Tonton Panduan Video di YouTube</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+            Klik thumbnail atau tombol <strong>Buka di YouTube</strong> untuk menonton langsung tanpa kendala blokir pemutar tertanam.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Video 1 -->
+          <div class="lift-card border border-slate-200 rounded-2xl overflow-hidden bg-slate-50 flex flex-col justify-between">
+            <a href="https://www.youtube.com/watch?v=ZHt8OEsjeQg" target="_blank" rel="noopener noreferrer" class="block relative group">
+              <img
+                src="https://img.youtube.com/vi/ZHt8OEsjeQg/hqdefault.jpg"
+                alt="Thumbnail 5-Minute Desk Stretches"
+                class="w-full aspect-video object-cover"
+              />
+              <span class="absolute inset-0 bg-black/25 group-hover:bg-black/40 flex items-center justify-center transition-all">
+                <span class="w-12 h-12 rounded-full bg-rose-600 text-white flex items-center justify-center shadow-lg">
+                  <i class="fa-solid fa-play ml-0.5"></i>
+                </span>
+              </span>
+            </a>
+            <div class="p-3.5 space-y-2.5">
+              <div class="font-bold text-sm text-slate-900">1. Peregangan Singkat di Kursi (Back Pain)</div>
+              <a href="https://www.youtube.com/watch?v=ZHt8OEsjeQg" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold py-2 px-3 rounded-lg transition-all">
+                <i class="fa-brands fa-youtube"></i>
+                <span>Buka di YouTube ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Video 2 -->
+          <div class="lift-card border border-slate-200 rounded-2xl overflow-hidden bg-slate-50 flex flex-col justify-between">
+            <a href="https://www.youtube.com/watch?v=c1YgGFqwBXw" target="_blank" rel="noopener noreferrer" class="block relative group">
+              <img
+                src="https://img.youtube.com/vi/c1YgGFqwBXw/hqdefault.jpg"
+                alt="Thumbnail Lower Back Relief Desk Yoga"
+                class="w-full aspect-video object-cover"
+              />
+              <span class="absolute inset-0 bg-black/25 group-hover:bg-black/40 flex items-center justify-center transition-all">
+                <span class="w-12 h-12 rounded-full bg-rose-600 text-white flex items-center justify-center shadow-lg">
+                  <i class="fa-solid fa-play ml-0.5"></i>
+                </span>
+              </span>
+            </a>
+            <div class="p-3.5 space-y-2.5">
+              <div class="font-bold text-sm text-slate-900">2. Gerakan Relaksasi Punggung Bawah</div>
+              <a href="https://www.youtube.com/watch?v=c1YgGFqwBXw" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold py-2 px-3 rounded-lg transition-all">
+                <i class="fa-brands fa-youtube"></i>
+                <span>Buka di YouTube ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Video 3 -->
+          <div class="lift-card border border-slate-200 rounded-2xl overflow-hidden bg-slate-50 flex flex-col justify-between">
+            <a href="https://www.youtube.com/watch?v=tetzGIoHrJI" target="_blank" rel="noopener noreferrer" class="block relative group">
+              <img
+                src="https://img.youtube.com/vi/tetzGIoHrJI/hqdefault.jpg"
+                alt="Thumbnail Exercises for Sitting Back Pain"
+                class="w-full aspect-video object-cover"
+              />
+              <span class="absolute inset-0 bg-black/25 group-hover:bg-black/40 flex items-center justify-center transition-all">
+                <span class="w-12 h-12 rounded-full bg-rose-600 text-white flex items-center justify-center shadow-lg">
+                  <i class="fa-solid fa-play ml-0.5"></i>
+                </span>
+              </span>
+            </a>
+            <div class="p-3.5 space-y-2.5">
+              <div class="font-bold text-sm text-slate-900">3. Latihan Cegah Nyeri Saat Duduk</div>
+              <a href="https://www.youtube.com/watch?v=tetzGIoHrJI" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold py-2 px-3 rounded-lg transition-all">
+                <i class="fa-brands fa-youtube"></i>
+                <span>Buka di YouTube ↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- TAB 3: KUIS & CEK RISIKO                                -->
+    <!-- ======================================================= -->
+    <section id="tab-kuis" class="tab-panel hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- BAGIAN A: SKRINING MANDIRI -->
+        <div class="lg:col-span-5 bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+          <div>
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-brand-700">BAGIAN A • SKRINING MANDIRI</div>
+            <h2 class="font-display font-extrabold text-xl text-slate-900 mt-0.5">Cek Risiko Kebiasaan Duduk</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              Jawab 5 pertanyaan berikut sesuai kebiasaanmu dalam 1 minggu terakhir.
+            </p>
+          </div>
+
+          <div class="space-y-3.5 text-sm">
+            <div>
+              <label for="r1" class="block font-semibold text-slate-800 mb-1">1. Berapa total durasi kamu duduk di depan layar dalam sehari?</label>
+              <select id="r1" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 bg-white text-slate-800 focus:outline-none focus:border-brand-600">
+                <option value="">-- Pilih durasi duduk --</option>
+                <option value="0">&lt; 2 jam sehari</option>
+                <option value="1">2–4 jam sehari</option>
+                <option value="2">&gt; 4 jam sehari</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="r2" class="block font-semibold text-slate-800 mb-1">2. Seberapa sering kamu bangkit/peregangan saat duduk lama?</label>
+              <select id="r2" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 bg-white text-slate-800 focus:outline-none focus:border-brand-600">
+                <option value="">-- Pilih frekuensi jeda gerak --</option>
+                <option value="0">Setiap 30–45 menit sekali</option>
+                <option value="1">Setiap 1–2 jam sekali</option>
+                <option value="2">Jarang / hanya jika sudah pegal</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="r3" class="block font-semibold text-slate-800 mb-1">3. Bagaimana posisi punggung bawahmu saat duduk belajar/kerja?</label>
+              <select id="r3" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 bg-white text-slate-800 focus:outline-none focus:border-brand-600">
+                <option value="">-- Pilih posisi punggung --</option>
+                <option value="0">Tegak/nyaman &amp; tertopang sandaran</option>
+                <option value="1">Kadang membungkuk atau merosot</option>
+                <option value="2">Sering membungkuk / tanpa sandaran</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="r4" class="block font-semibold text-slate-800 mb-1">4. Bagaimana ketinggian layar laptop/monitor terhadap pandangan mata?</label>
+              <select id="r4" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 bg-white text-slate-800 focus:outline-none focus:border-brand-600">
+                <option value="">-- Pilih posisi layar --</option>
+                <option value="0">Sejajar / mendekati garis pandang mata</option>
+                <option value="1">Sedikit lebih rendah dari mata</option>
+                <option value="2">Jauh lebih rendah (menunduk terus)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="r5" class="block font-semibold text-slate-800 mb-1">5. Apakah kamu merasakan pegal/kaku di pinggang setelah duduk lama?</label>
+              <select id="r5" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 bg-white text-slate-800 focus:outline-none focus:border-brand-600">
+                <option value="">-- Pilih keluhan yang dirasakan --</option>
+                <option value="0">Tidak pernah / jarang sekali</option>
+                <option value="1">Kadang-kadang saat nugas lama</option>
+                <option value="2">Sering / hampir setiap hari</option>
+              </select>
+            </div>
+          </div>
+
+          <button onclick="hitungSkorRisiko()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm py-3 rounded-xl shadow-sm transition-all active:scale-95">
+            <i class="fa-solid fa-calculator mr-1.5"></i>Hitung Skor Risiko Saya
+          </button>
+
+          <div id="hasilSkorRisiko" class="hidden p-4 rounded-xl text-sm font-semibold leading-relaxed"></div>
+        </div>
+
+        <!-- BAGIAN B: KUIS INTERAKTIF -->
+        <div class="lg:col-span-7 bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+          <div>
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-brand-700">BAGIAN B • KUIS INTERAKTIF</div>
+            <h2 class="font-display font-extrabold text-xl text-slate-900 mt-0.5">Kuis Pemahaman SPINECHECK.ID</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              4 soal pilihan ganda untuk menguji pengetahuanmu.
+            </p>
+          </div>
+
+          <div class="space-y-3.5 text-sm">
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/40 space-y-2">
+              <div class="font-bold text-slate-900">1. Setiap berapa menit jeda peregangan ideal dilakukan saat duduk lama?</div>
+              <label class="flex items-center gap-2.5 text-slate-700 cursor-pointer">
+                <input type="radio" name="mcq1" value="1" class="accent-brand-600" /> Setiap 30–45 menit sekali
+              </label>
+              <label class="flex items-center gap-2.5 text-slate-700 cursor-pointer">
+                <input type="radio" name="mcq1" value="0" class="accent-brand-600" /> Setiap 3–4 jam sekali
+              </label>
+              <label class="flex items-center gap-2.5 text-slate-700 cursor-pointer">
+                <input type="radio" name="mcq1" value="0" class="accent-brand-600" /> Hanya saat punggung sudah terasa sakit
+              </label>
+            </div>
+
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/40 space-y-2">
+              <div class="font-bold text-slate-900">2. Berapa sudut dasar ergonomi yang dianjurkan pada lutut dan siku saat duduk?</div>
+              <label class="flex items-center gap-2.5 text-slate-700 cursor-pointer">
+                <input type="radio" name="mcq2" value="0" class="accent-brand-600" /> Sudut 45° dengan kaki menyilang
+              </label>
+              <label class="flex items-center gap-2.5 text-slate-700 cursor-pointer">
+                <input type="radio" name="mcq2" value="1" class="accent-brand-600" /> Sudut mendekati 90° dengan telapak kaki menapak rata
+              </label>
+              <label class="flex items-center gap-2.5 text-slate-700 cursor-pointer">
+                <input type="radio" name="mcq2" value="0" class="accent-brand-600" /> Sudut 150° dengan posisi setengah berbaring
+              </label>
+            </div>
+
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/40 space-y-2">
+              <div class="font-bold text-slate-900">3. Area tulang belakang mana yang paling terbebani saat duduk membungkuk?</div>
+              <label class="flex items-center gap-2.5 text-slate-700 cursor-pointer">
+                <input type="radio" name="mcq3" value="1" class="accent-brand-600" /> Tulang belakang bagian bawah (Lumbar)
+              </label>
+              <label class="flex items-center gap-2.5 text-slate-700 cursor-pointer">
+                <input type="radio" name="mcq3" value="0" class="accent-brand-600" /> Tulang selangka (Clavicula)
+              </label>
+              <label class="flex items-center gap-2.5 text-slate-700 cursor-pointer">
+                <input type="radio" name="mcq3" value="0" class="accent-brand-600" /> Tulang tempurung lutut (Patella)
+              </label>
+            </div>
+
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/40 space-y-2">
+              <div class="font-bold text-slate-900">4. Bagaimana posisi layar laptop atau monitor yang ergonomis?</div>
+              <label class="flex items-center gap-2.5 text-slate-700 cursor-pointer">
+                <input type="radio" name="mcq4" value="0" class="accent-brand-600" /> Diletakkan tepat di atas pangkuan
+              </label>
+              <label class="flex items-center gap-2.5 text-slate-700 cursor-pointer">
+                <input type="radio" name="mcq4" value="1" class="accent-brand-600" /> Bagian atas layar sejajar dengan garis pandang mata
+              </label>
+              <label class="flex items-center gap-2.5 text-slate-700 cursor-pointer">
+                <input type="radio" name="mcq4" value="0" class="accent-brand-600" /> Dimiringkan 45 derajat ke samping kiri
+              </label>
+            </div>
+          </div>
+
+          <button onclick="hitungSkorKuis4()" class="w-full bg-upn-navy hover:bg-slate-800 text-white font-bold text-sm py-3 rounded-xl shadow-sm transition-all active:scale-95">
+            <i class="fa-solid fa-check-double mr-1.5"></i>Periksa Jawaban Kuis
+          </button>
+
+          <div id="hasilKuis4" class="hidden p-4 rounded-xl text-sm font-semibold leading-relaxed"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- TAB 4: TANYA & EVALUASI + LINK GOOGLE SITES DI KONTEN     -->
+    <!-- ======================================================= -->
+    <section id="tab-evaluasi" class="tab-panel hidden space-y-6">
+      <div class="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="font-display font-extrabold text-2xl text-slate-900">Tanya Seputar Ergonomi &amp; Evaluasi Media</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Punya pertanyaan seputar pegal saat nugas atau masukan untuk SPINECHECK.ID? Sampaikan di bawah ini!
+          </p>
+        </div>
+        <a href="https://sites.google.com/mahasiswa.upnvj.ac.id/spinecheckid/home" target="_blank" rel="noopener noreferrer" class="self-start md:self-auto shrink-0 inline-flex items-center gap-1.5 bg-brand-50 hover:bg-brand-100 text-brand-800 border border-brand-200 font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-xl transition-all">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          <span>Sumber Google Sites SPINECHECK.ID</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Kiri: Ajukan Pertanyaan + Papan Diskusi/FAQ -->
+        <div class="lg:col-span-6 space-y-5">
+          <div class="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-sm space-y-3.5">
+            <h3 class="font-display font-bold text-lg text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-circle-question text-brand-700"></i> Ajukan Pertanyaan
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600">
+              Pertanyaanmu langsung mendapat tanggapan edukatif dan tampil di papan diskusi.
+            </p>
+
+            <div>
+              <label for="askName" class="block text-xs font-bold text-slate-800 mb-1">Nama / Inisial</label>
+              <input id="askName" type="text" placeholder="Contoh: Mahasiswa FIKES" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-brand-600" />
+            </div>
+
+            <div>
+              <label for="askTopic" class="block text-xs font-bold text-slate-800 mb-1">Topik Keluhan / Pertanyaan</label>
+              <select id="askTopic" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:border-brand-600">
+                <option value="Postur Duduk & Kursi Belajar">Postur Duduk &amp; Kursi Belajar</option>
+                <option value="Peregangan & Jeda Gerak">Peregangan &amp; Jeda Gerak</option>
+                <option value="Keluhan Nyeri Punggung Bawah">Keluhan Nyeri Punggung Bawah</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="askText" class="block text-xs font-bold text-slate-800 mb-1">Pertanyaan Kamu</label>
+              <textarea id="askText" rows="3" placeholder="Tuliskan pertanyaanmu seputar pencegahan Low Back Pain..." class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-brand-600"></textarea>
+            </div>
+
+            <button onclick="kirimPertanyaan()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm py-2.5 rounded-xl transition-all active:scale-95">
+              <i class="fa-solid fa-paper-plane mr-1.5"></i>Kirim Pertanyaan
+            </button>
+          </div>
+
+          <div class="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-sm space-y-3">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+              PERTANYAAN SERING DIAJUKAN (FAQ) &amp; DISKUSI
+            </div>
+
+            <div id="faqBoardList" class="space-y-3">
+              <div class="border border-slate-200 rounded-xl p-3.5 bg-slate-50/60 space-y-2">
+                <div class="flex items-center justify-between text-xs text-slate-500">
+                  <strong class="text-slate-800">Raka • Mahasiswa</strong>
+                  <span>Postur Duduk</span>
+                </div>
+                <div class="text-sm font-bold text-slate-900">
+                  "Kalau kursi kosan tidak ada sandaran pinggang yang melengkung, solusinya apa ya?"
+                </div>
+                <div class="text-xs text-slate-700 bg-white border border-slate-200 rounded-lg p-2.5 leading-relaxed">
+                  <strong class="text-brand-700">Tanggapan Edukasi:</strong> Kamu bisa menggulung handuk kecil atau memakai bantal tipis di area punggung bawah (lumbar) agar tetap tertopang.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kanan: Evaluasi Media SPINECHECK.ID -->
+        <div class="lg:col-span-6 bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+          <div>
+            <h3 class="font-display font-bold text-lg text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-star text-amber-500"></i> Evaluasi Media SPINECHECK.ID
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+              Bantu kami menilai kejelasan materi dan kemudahan penggunaan website edukasi ini.
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <label class="block text-xs sm:text-sm font-bold text-slate-800">1. Seberapa mudah materi SPINECHECK.ID dipahami?</label>
+            <div class="grid grid-cols-3 gap-2.5">
+              <button type="button" onclick="pilihKemudahan('Sangat Mudah', this)" class="ease-btn lift-card border border-slate-200 hover:border-brand-500 rounded-xl p-3 text-center">
+                <div class="text-xl mb-1">😊</div>
+                <div class="text-xs font-bold text-slate-800">Sangat Mudah</div>
+              </button>
+              <button type="button" onclick="pilihKemudahan('Cukup Mudah', this)" class="ease-btn lift-card border border-slate-200 hover:border-brand-500 rounded-xl p-3 text-center">
+                <div class="text-xl mb-1">😐</div>
+                <div class="text-xs font-bold text-slate-800">Cukup Mudah</div>
+              </button>
+              <button type="button" onclick="pilihKemudahan('Perlu Perbaikan', this)" class="ease-btn lift-card border border-slate-200 hover:border-brand-500 rounded-xl p-3 text-center">
+                <div class="text-xl mb-1">😕</div>
+                <div class="text-xs font-bold text-slate-800">Perlu Perbaikan</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <label class="block text-xs sm:text-sm font-bold text-slate-800">2. Apakah fitur Cek Risiko &amp; Kuis membantu menyadarkan kebiasaan dudukmu?</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label class="flex items-center gap-2.5 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm cursor-pointer hover:bg-slate-50">
+                <input type="radio" name="helpFeat" value="Ya, Sangat Membantu" class="accent-brand-600" />
+                <span>Ya, Sangat Membantu</span>
+              </label>
+              <label class="flex items-center gap-2.5 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm cursor-pointer hover:bg-slate-50">
+                <input type="radio" name="helpFeat" value="Cukup Membantu" class="accent-brand-600" />
+                <span>Cukup Membantu</span>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label for="evalNotes" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">3. Saran atau Masukan untuk Pengembangan</label>
+            <textarea id="evalNotes" rows="3" placeholder="Tuliskan saran atau kesanmu setelah mencoba SPINECHECK.ID..." class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-brand-600"></textarea>
+          </div>
+
+          <button onclick="kirimEvaluasi()" class="w-full bg-upn-navy hover:bg-slate-800 text-white font-bold text-sm py-3 rounded-xl transition-all active:scale-95">
+            <i class="fa-solid fa-circle-check mr-1.5"></i>Kirim Evaluasi
+          </button>
+
+          <div id="evalConfirmBox" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 text-xs sm:text-sm font-semibold"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- FOOTER IDENTITAS PENYUSUN                                 -->
+  <!-- ========================================================= -->
+  <footer class="bg-white border-t border-slate-200 mt-auto">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 text-xs sm:text-sm text-slate-600">
+      <div class="font-bold text-slate-900">Priscila Angel Permatauli Situmorang — 2410711105</div>
+      <div>S1 Keperawatan - Fakultas Ilmu Kesehatan UPN "Veteran" Jakarta | Mata Kuliah Sistem Informasi Keperawatan (SIK)</div>
+    </div>
+  </footer>
+
+  <script>
+    // Navigasi Tab
+    function switchTab(tabId, btnEl) {
+      document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
+      document.getElementById('tab-' + tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.remove('active', 'bg-upn-navy', 'text-white', 'shadow-sm');
+        btn.classList.add('text-slate-600');
+      });
+      if (btnEl) {
+        btnEl.classList.add('active', 'bg-upn-navy', 'text-white', 'shadow-sm');
+        btnEl.classList.remove('text-slate-600');
+      }
+    }
+
+    function switchTabByName(tabId) {
+      const targetBtn = Array.from(document.querySelectorAll('.nav-tab')).find(b => b.getAttribute('onclick').includes("'" + tabId + "'"));
+      switchTab(tabId, targetBtn);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Banner 4 Logo Asli
+    function handleLogoError() {
+      const saved = localStorage.getItem('spinecheck_final_v5_logo');
+      const img = document.getElementById('bannerLogoImg');
+      if (saved) {
+        img.src = saved;
+      } else {
+        img.classList.add('hidden');
+        document.getElementById('logoPickBtn').classList.remove('hidden');
+      }
+    }
+
+    function uploadBannerLogo(input) {
+      if (!input.files || !input.files[0]) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = document.getElementById('bannerLogoImg');
+        img.src = e.target.result;
+        img.classList.remove('hidden');
+        document.getElementById('logoPickBtn').classList.add('hidden');
+        try { localStorage.setItem('spinecheck_final_v5_logo', e.target.result); } catch (_) {}
+        showToast('Gambar 4 logo berhasil dimuat!');
+      };
+      reader.readAsDataURL(input.files[0]);
+    }
+
+    // Timer Peregangan 30 Detik di Home
+    let homeSec = 30;
+    let homeInt = null;
+    let homeStreak = Number(localStorage.getItem('spinecheck_home30_v5') || 0);
+    document.getElementById('homeStreakBadge').textContent = homeStreak + ' kali';
+
+    function renderHomeTimer() {
+      const m = String(Math.floor(homeSec / 60)).padStart(2, '0');
+      const s = String(homeSec % 60).padStart(2, '0');
+      document.getElementById('homeTimerDisplay').textContent = `${m}:${s}`;
+    }
+    function startHomeTimer() {
+      if (homeInt) return;
+      homeInt = setInterval(() => {
+        if (homeSec > 0) {
+          homeSec--;
+          renderHomeTimer();
+        } else {
+          pauseHomeTimer();
+          homeStreak++;
+          localStorage.setItem('spinecheck_home30_v5', homeStreak);
+          document.getElementById('homeStreakBadge').textContent = homeStreak + ' kali';
+          showToast('30 detik peregangan selesai!');
+          homeSec = 30;
+          renderHomeTimer();
+        }
+      }, 1000);
+    }
+    function pauseHomeTimer() {
+      clearInterval(homeInt);
+      homeInt = null;
+    }
+    function resetHomeTimer() {
+      pauseHomeTimer();
+      homeSec = 30;
+      renderHomeTimer();
+    }
+
+    // Bandingkan Postur
+    function toggleComparePosture(mode) {
+      const btnGood = document.getElementById('btnCompareGood');
+      const btnBad = document.getElementById('btnCompareBad');
+      const box = document.getElementById('compareCardBox');
+      const badge = document.getElementById('compareBadge');
+      const desc = document.getElementById('compareDesc');
+      const pts = document.getElementById('comparePoints');
+
+      if (mode === 'good') {
+        btnGood.className = 'px-2.5 py-1 rounded-md bg-upn-navy text-white';
+        btnBad.className = 'px-2.5 py-1 rounded-md text-slate-600';
+        box.className = 'rounded-xl border border-emerald-200 bg-emerald-50/80 p-4 space-y-2.5';
+        badge.className = 'inline-flex items-center gap-1.5 text-xs font-extrabold bg-emerald-600 text-white px-2.5 py-1 rounded-md';
+        badge.innerHTML = '<i class="fa-solid fa-shield-check"></i> Tekanan Lumbar Minimal';
+        desc.className = 'text-xs sm:text-sm text-emerald-950 leading-relaxed font-medium';
+        desc.textContent = 'Punggung menempel sandaran, bahu rileks, layar sejajar pandangan mata, lutut & siku ~90°, telapak kaki menapak.';
+        pts.className = 'space-y-1.5 text-xs sm:text-sm text-emerald-950 pt-1';
+        pts.innerHTML = `
+          <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-700"></i><span>Leher netral, tidak menunduk</span></li>
+          <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-700"></i><span>Punggung bawah tertopang sandaran/bantal</span></li>
+          <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-700"></i><span>Pergelangan tangan lurus saat mengetik</span></li>
+        `;
+      } else {
+        btnBad.className = 'px-2.5 py-1 rounded-md bg-rose-600 text-white';
+        btnGood.className = 'px-2.5 py-1 rounded-md text-slate-600';
+        box.className = 'rounded-xl border border-rose-200 bg-rose-50/80 p-4 space-y-2.5';
+        badge.className = 'inline-flex items-center gap-1.5 text-xs font-extrabold bg-rose-600 text-white px-2.5 py-1 rounded-md';
+        badge.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Tekanan Lumbar Meningkat';
+        desc.className = 'text-xs sm:text-sm text-rose-950 leading-relaxed font-medium';
+        desc.textContent = 'Punggung melengkung ke depan tanpa sandaran, kepala menunduk ke layar, dan bahu tertarik ke depan.';
+        pts.className = 'space-y-1.5 text-xs sm:text-sm text-rose-950 pt-1';
+        pts.innerHTML = `
+          <li class="flex items-center gap-2"><i class="fa-solid fa-xmark text-rose-700"></i><span>Leher &amp; bahu menegang ke depan</span></li>
+          <li class="flex items-center gap-2"><i class="fa-solid fa-xmark text-rose-700"></i><span>Bantalan tulang belakang lumbar tertekan</span></li>
+          <li class="flex items-center gap-2"><i class="fa-solid fa-xmark text-rose-700"></i><span>Mudah pegal dan kaku saat nugas lama</span></li>
+        `;
+      }
+    }
+
+    // Simulator Orang Duduk Menghadap Laptop
+    function updatePostureSim(rawVal) {
+      const deg = Number(rawVal);
+      const torsoRot = deg < 90 ? -(90 - deg) * 0.85 : (deg - 90) * 0.65;
+      const headNod = deg < 90 ? -(90 - deg) * 0.45 : (deg - 90) * 0.25;
+      const armReach = deg < 90 ? (90 - deg) * 0.35 : -(deg - 90) * 0.25;
+
+      document.getElementById('torsoPivot').style.transform = `rotate(${torsoRot}deg)`;
+      document.getElementById('headPivot').style.transform = `rotate(${headNod}deg)`;
+      document.getElementById('armPivot').style.transform = `rotate(${armReach}deg)`;
+
+      const label = document.getElementById('angleLabel');
+      const badge = document.getElementById('loadKgBadge');
+      const callout = document.getElementById('postureCallout');
+
+      if (deg < 82) {
+        label.textContent = `${deg}° (Membungkuk ke Depan)`;
+        badge.textContent = 'Beban ± 195 kg (Tinggi)';
+        badge.className = 'text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 px-2.5 py-1 rounded-full';
+        callout.className = 'p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-950 text-sm font-medium leading-relaxed';
+        callout.textContent = 'Tekanan lumbar tinggi: posisi membungkuk ke arah laptop menambah beban pada punggung bawah dan leher.';
+      } else if (deg <= 102) {
+        label.textContent = `${deg}° (Tegak Ergonomis)`;
+        badge.textContent = 'Beban ± 140 kg (Optimal)';
+        badge.className = 'text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-full';
+        callout.className = 'p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 text-sm font-medium leading-relaxed';
+        callout.textContent = 'Posisi seimbang: punggung bawah tertopang sandaran, bahu rileks, dan layar menghadap ke arah pandangan.';
+      } else {
+        label.textContent = `${deg}° (Terlalu Rebah / Merosot)`;
+        badge.textContent = 'Beban ± 160 kg (Waspada)';
+        badge.className = 'text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 px-2.5 py-1 rounded-full';
+        callout.className = 'p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-sm font-medium leading-relaxed';
+        callout.textContent = 'Duduk terlalu rebah/merosot dapat membuat pinggul bergeser dan leher menekuk ke depan.';
+      }
+    }
+
+    // Bagian A: Cek Risiko 5 Dropdown
+    function hitungSkorRisiko() {
+      const ids = ['r1', 'r2', 'r3', 'r4', 'r5'];
+      let total = 0;
+      for (const id of ids) {
+        const val = document.getElementById(id).value;
+        if (val === '') {
+          showToast('Lengkapi semua 5 pertanyaan skrining dulu ya.');
+          return;
+        }
+        total += Number(val);
+      }
+
+      const box = document.getElementById('hasilSkorRisiko');
+      box.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-950', 'border-emerald-200', 'bg-amber-50', 'text-amber-950', 'border-amber-200', 'bg-rose-50', 'text-rose-950', 'border-rose-200', 'border');
+      box.classList.add('border');
+
+      if (total <= 3) {
+        box.classList.add('bg-emerald-50', 'text-emerald-950', 'border-emerald-200');
+        box.textContent = `Skor Risiko ${total}/10 — Risiko Rendah: Kebiasaan dudukmu sudah cukup ergonomis. Pertahankan jeda gerak rutin!`;
+      } else if (total <= 6) {
+        box.classList.add('bg-amber-50', 'text-amber-950', 'border-amber-200');
+        box.textContent = `Skor Risiko ${total}/10 — Risiko Sedang: Biasakan jeda peregangan tiap 30–45 menit sekali dan topang punggung bawah.`;
+      } else {
+        box.classList.add('bg-rose-50', 'text-rose-950', 'border-rose-200');
+        box.textContent = `Skor Risiko ${total}/10 — Risiko Tinggi: Kebiasaan dudukmu berisiko memicu Low Back Pain. Yuk perbaiki postur & jeda duduk.`;
+      }
+    }
+
+    // Bagian B: Kuis 4 Soal
+    function hitungSkorKuis4() {
+      let benar = 0;
+      ['mcq1', 'mcq2', 'mcq3', 'mcq4'].forEach(name => {
+        const sel = document.querySelector(`input[name="${name}"]:checked`);
+        if (sel && sel.value === '1') benar++;
+      });
+      const skor = benar * 25;
+      const box = document.getElementById('hasilKuis4');
+      box.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-950', 'border-emerald-200', 'bg-amber-50', 'text-amber-950', 'border-amber-200', 'border');
+      box.classList.add('border');
+      if (skor >= 75) {
+        box.classList.add('bg-emerald-50', 'text-emerald-950', 'border-emerald-200');
+      } else {
+        box.classList.add('bg-amber-50', 'text-amber-950', 'border-amber-200');
+      }
+      box.textContent = `Skor Kuis Kamu: ${skor}/100 (${benar} dari 4 soal benar).`;
+    }
+
+    // Tab 4: Pertanyaan & Evaluasi
+    function kirimPertanyaan() {
+      const nama = (document.getElementById('askName').value || 'Mahasiswa').trim();
+      const topik = document.getElementById('askTopic').value;
+      const tanya = document.getElementById('askText').value.trim();
+      if (!tanya) {
+        showToast('Tuliskan pertanyaanmu terlebih dahulu.');
+        return;
+      }
+
+      const list = document.getElementById('faqBoardList');
+      const card = document.createElement('div');
+      card.className = 'border border-slate-200 rounded-xl p-3.5 bg-slate-50/60 space-y-2';
+      card.innerHTML = `
+        <div class="flex items-center justify-between text-xs text-slate-500">
+          <strong class="text-slate-800">${escapeHtml(nama)}</strong>
+          <span>${escapeHtml(topik)}</span>
+        </div>
+        <div class="text-sm font-bold text-slate-900">"${escapeHtml(tanya)}"</div>
+        <div class="text-xs text-slate-700 bg-white border border-slate-200 rounded-lg p-2.5 leading-relaxed">
+          <strong class="text-brand-700">Tanggapan Edukasi:</strong> Pastikan punggung bawah tertopang, lakukan peregangan singkat setiap 30–45 menit sekali, dan periksa ke tenaga kesehatan bila keluhan memburuk.
+        </div>
+      `;
+      list.prepend(card);
+      document.getElementById('askText').value = '';
+      showToast('Pertanyaan tersimpan di papan diskusi!');
+    }
+
+    let selectedEase = '';
+    function pilihKemudahan(val, btn) {
+      selectedEase = val;
+      document.querySelectorAll('.ease-btn').forEach(b => {
+        b.classList.remove('border-brand-600', 'bg-brand-50');
+        b.classList.add('border-slate-200');
+      });
+      btn.classList.remove('border-slate-200');
+      btn.classList.add('border-brand-600', 'bg-brand-50');
+    }
+
+    function kirimEvaluasi() {
+      const help = document.querySelector('input[name="helpFeat"]:checked');
+      const notes = document.getElementById('evalNotes').value.trim();
+      const box = document.getElementById('evalConfirmBox');
+      box.classList.remove('hidden');
+      box.textContent = `Terima kasih! Evaluasi tercatat (${selectedEase || 'Belum dipilih'} • ${help ? help.value : 'Belum dipilih'}${notes ? ' • Catatan tersimpan' : ''}).`;
+      showToast('Evaluasi media berhasil dikirim!');
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      const el = document.createElement('div');
+      el.className = 'bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-lg border border-slate-700';
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 3500);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedLogo = localStorage.getItem('spinecheck_final_v5_logo');
+      if (savedLogo) {
+        const img = document.getElementById('bannerLogoImg');
+        img.src = savedLogo;
+        img.classList.remove('hidden');
+      }
+      updatePostureSim(90);
+    });
+  </script>
+</body>
+</html>
